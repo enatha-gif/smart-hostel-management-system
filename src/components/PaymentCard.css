@@ -1,9 +1,16 @@
 .payment-card {
-  background: linear-gradient(135deg, #ffffff 0%, #fff7ed 100%);
+  background: linear-gradient(135deg, #ffffff 0%, var(--color-primary-light) 100%);
   border: 1px solid #e5e7eb;
   border-radius: 16px;
   padding: 1rem;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.06);
+  transition: all 0.2s ease;
+}
+
+.payment-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(79, 70, 229, 0.1);
+  border-color: var(--color-primary-light);
 }
 
 .payment-card-top {

@@ -13,5 +13,148 @@
   background: white;
   border-radius: 16px;
   padding: 1rem;
-  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 14px 40px rgba(79, 70, 229, 0.08);
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.admin-dashboard-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(79, 70, 229, 0.12);
+  border-color: var(--color-primary-light);
+}
+
+.admin-room-form-section {
+  margin-top: 2rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(79, 70, 229, 0.08);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.06);
+}
+
+.admin-room-form-section h3 {
+  margin-top: 0;
+}
+
+.admin-room-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.admin-room-form-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.admin-room-form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.admin-room-form-row label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+.admin-room-form input,
+.admin-room-form select {
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  font: inherit;
+  transition: all 0.2s ease;
+}
+
+.admin-room-form input:focus,
+.admin-room-form select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.admin-room-form-row-full {
+  grid-column: 1 / -1;
+}
+
+.admin-room-submit {
+  justify-self: start;
+  padding: 0.75rem 1.25rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-room-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+  filter: brightness(1.1);
+}
+
+.admin-rooms-list-section {
+  margin-top: 2rem;
+}
+
+.admin-rooms-list-section h3 {
+  margin-bottom: 0.75rem;
+}
+
+.admin-rooms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.admin-room-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.04);
+  transition: all 0.2s ease;
+}
+
+.admin-room-item:hover {
+  border-color: var(--color-primary-light);
+  transform: translateY(-2px);
+}
+
+.admin-room-meta {
+  display: block;
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-top: 0.2rem;
+}
+
+.admin-room-delete {
+  padding: 0.45rem 0.9rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-room-delete:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.25);
+  filter: brightness(1.1);
+}
+
+@media (min-width: 640px) {
+  .admin-room-form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }

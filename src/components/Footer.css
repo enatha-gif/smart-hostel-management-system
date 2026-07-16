@@ -3,7 +3,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(135deg, #1f1712 0%, #503123 45%, #8c4d2a 100%);
+  background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
   border-top: 1px solid rgba(255, 255, 255, 0.16);
   padding: 36px 24px 28px;
   margin-top: auto;
@@ -42,6 +42,12 @@
   padding: 8px 12px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
+  transition: all 0.2s ease;
+}
+
+.footer-brand:hover {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  transform: translateY(-2px);
 }
 
 .footer-logo-icon {
@@ -99,6 +105,13 @@
   font-size: 0.78rem;
   color: #fff;
   border: 1px solid rgba(255,255,255,0.16);
+  transition: all 0.2s ease;
+}
+
+.footer-badges span:hover {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  border-color: transparent;
+  transform: translateY(-2px);
 }
 
 .footer-actions {
@@ -122,6 +135,12 @@
   text-decoration: none;
   font-size: 0.9rem;
   font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.footer-link:hover {
+  color: var(--color-accent);
+  transform: translateY(-2px);
 }
 
 .footer-icons {
@@ -140,4 +159,12 @@
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.16);
   font-size: 0.95rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.footer-icons span:hover {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  border-color: transparent;
+  transform: translateY(-2px);
 }

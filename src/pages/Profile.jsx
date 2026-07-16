@@ -1,11 +1,12 @@
 import { useAuth } from '../context/AuthContext'
+import './Profile.css'
 
 function Profile() {
   const { user } = useAuth()
 
   return (
-    <div style={{ padding: '2rem' }}>
-      <div style={{ background: 'white', borderRadius: '20px', padding: '1.5rem', boxShadow: '0 14px 40px rgba(15, 23, 42, 0.08)' }}>
+    <div className="profile-page">
+      <div className="profile-card">
         <h2>Profile</h2>
         <p><strong>Name:</strong> {user?.name || 'Student'}</p>
         <p><strong>Email:</strong> {user?.email || 'N/A'}</p>

@@ -1,13 +1,14 @@
 .app-shell {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background:
-    radial-gradient(circle at top left, rgba(251, 191, 36, 0.22), transparent 28%),
-    linear-gradient(135deg, #f8fafc 0%, #eef2ff 45%, #fef3c7 100%);
+    linear-gradient(135deg, rgba(79, 70, 229, 0.06) 0%, rgba(6, 182, 212, 0.06) 100%);
 }
 
 .app-frame {
   display: flex;
-  min-height: 100vh;
+  flex: 1;
 }
 
 .app-content {

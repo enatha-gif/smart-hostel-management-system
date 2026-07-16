@@ -1,9 +1,16 @@
 .complaint-card {
-  background: linear-gradient(135deg, #ffffff 0%, #fef3c7 100%);
+  background: linear-gradient(135deg, #ffffff 0%, var(--color-accent-light) 100%);
   border: 1px solid #e5e7eb;
   border-radius: 16px;
   padding: 1rem;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.06);
+  transition: all 0.2s ease;
+}
+
+.complaint-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(79, 70, 229, 0.1);
+  border-color: var(--color-accent);
 }
 
 .complaint-card-top {
@@ -16,9 +23,15 @@
 .complaint-card-category {
   padding: 0.35rem 0.7rem;
   border-radius: 999px;
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--color-accent-light);
+  color: var(--color-accent-dark);
   font-size: 0.8rem;
+  transition: all 0.2s ease;
+}
+
+.complaint-card:hover .complaint-card-category {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  color: white;
 }
 
 .complaint-card-meta {

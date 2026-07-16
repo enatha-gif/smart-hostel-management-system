@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
 import Home from '../pages/Home'
 import Rooms from '../pages/Rooms'
+import RoomDetail from '../pages/RoomDetail'
 import Payments from '../pages/Payments'
 import Complaints from '../pages/Complaints'
 import Announcements from '../pages/Announcements'
@@ -15,6 +16,7 @@ function AppRoutes() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/rooms" element={<Rooms />} />
+      <Route path="/rooms/:id" element={<RoomDetail />} />
       <Route path="/payments" element={<Payments />} />
       <Route path="/complaints" element={<Complaints />} />
       <Route path="/announcements" element={<Announcements />} />
