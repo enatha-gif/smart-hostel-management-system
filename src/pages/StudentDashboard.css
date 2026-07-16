@@ -1,0 +1,24 @@
+.student-dashboard {
+  padding: 2rem;
+}
+
+.student-dashboard-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin-top: 1rem;
+}
+
+.student-dashboard-card {
+  background: white;
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+}
+
+.student-dashboard-hero {
+  background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
+  border-radius: 22px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+}

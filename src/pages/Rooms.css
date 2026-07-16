@@ -1,0 +1,14 @@
+.rooms-page {
+  padding: 2rem;
+}
+
+.rooms-page h2 {
+  margin-top: 0;
+}
+
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}

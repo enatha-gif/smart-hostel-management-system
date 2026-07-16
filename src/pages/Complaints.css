@@ -1,0 +1,14 @@
+.complaints-page {
+  padding: 2rem;
+}
+
+.complaints-page h2 {
+  margin-top: 0;
+}
+
+.complaints-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}

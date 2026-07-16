@@ -1,0 +1,17 @@
+.admin-dashboard {
+  padding: 2rem;
+}
+
+.admin-dashboard-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin-top: 1rem;
+}
+
+.admin-dashboard-card {
+  background: white;
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+}

@@ -1,0 +1,14 @@
+.payments-page {
+  padding: 2rem;
+}
+
+.payments-page h2 {
+  margin-top: 0;
+}
+
+.payments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
