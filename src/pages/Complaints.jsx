@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import ComplaintCard from '../components/ComplaintCard'
 import { getComplaints, createComplaint } from '../services/complaintService'
 import { useAuth } from '../context/AuthContext'
+import '../styles/shared.css'
 import './Complaints.css'
 
 const COMPLAINT_TYPES = [
@@ -19,8 +20,7 @@ const COMPLAINT_TYPES = [
 function Complaints() {
   const { user } = useAuth()
   const [complaints, setComplaints] = useState([])
-  const [type, setType] = useState('')
-  const [description, setDescription] = useState('')
+  const [form, setForm] = useState({ title: '', description: '', priority: 'Medium' })
 
   useEffect(() => {
     const loadComplaints = async () => {
@@ -32,59 +32,32 @@ function Complaints() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    if (!type || !description.trim()) return
-
     await createComplaint({
       studentId: user?.id || 'guest',
       studentName: user?.name || 'Guest',
-      title: type,
-      description: description.trim(),
+      ...form,
       status: 'Pending',
-      priority: 'Medium',
       date: new Date().toISOString().split('T')[0]
     })
-
-    setType('')
-    setDescription('')
+    setForm({ title: '', description: '', priority: 'Medium' })
     const data = await getComplaints()
     setComplaints(data)
   }
 
   return (
-    <div className="complaints-page">
+    <div className="page-shell complaints-page">
       <h2>Complaints</h2>
-
-      <form className="complaint-form" onSubmit={handleSubmit}>
-        <div className="complaint-form-row">
-          <label htmlFor="complaint-type">Complaint type</label>
-          <select
-            id="complaint-type"
-            value={type}
-            onChange={(e) => setType(e.target.value)}
-            required
-          >
-            <option value="">Select a complaint type</option>
-            {COMPLAINT_TYPES.map((t) => (
-              <option key={t} value={t}>{t}</option>
-            ))}
-          </select>
-        </div>
-
-        <div className="complaint-form-row">
-          <label htmlFor="complaint-description">Description</label>
-          <textarea
-            id="complaint-description"
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            placeholder="Describe your issue..."
-            required
-          />
-        </div>
-
-        <button type="submit" className="complaint-submit">Submit complaint</button>
+      <form onSubmit={handleSubmit} className="form-row">
+        <input className="auth-input" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Title" required />
+        <input className="auth-input" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Description" required />
+        <select className="auth-input" value={form.priority} onChange={(e) => setForm({ ...form, priority: e.target.value })}>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+        <button className="auth-button" type="submit">Submit complaint</button>
       </form>
-
-      <div className="complaints-grid">
+      <div className="card-grid">
         {complaints.map((complaint) => (
           <ComplaintCard key={complaint.id} complaint={complaint} />
         ))}

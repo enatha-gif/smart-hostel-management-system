@@ -10,6 +10,9 @@ import Register from '../pages/Register'
 import Profile from '../pages/Profile'
 import StudentDashboard from '../pages/StudentDashboard'
 import AdminDashboard from '../pages/AdminDashboard'
+import ProtectedRoute from '../components/ProtectedRoute'
+import AdminLayout from '../components/AdminLayout'
+import StudentLayout from '../components/StudentLayout'
 
 function AppRoutes() {
   return (
@@ -23,8 +26,12 @@ function AppRoutes() {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route path="/profile" element={<Profile />} />
-      <Route path="/student-dashboard" element={<StudentDashboard />} />
-      <Route path="/admin-dashboard" element={<AdminDashboard />} />
+      <Route path="/student-dashboard" element={<ProtectedRoute><StudentLayout /></ProtectedRoute>}>
+        <Route index element={<StudentDashboard />} />
+      </Route>
+      <Route path="/admin-dashboard" element={<ProtectedRoute requireAdmin><AdminLayout /></ProtectedRoute>}>
+        <Route index element={<AdminDashboard />} />
+      </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )

@@ -15,10 +15,10 @@ function RoomCard({ room }) {
       </div>
       <p>{room.amenities?.join(' • ') || 'Comfort amenities'}</p>
       <div className="room-card-footer">
-        <span>{room.price} RWF</span>
+        <span>{room.price} UGX</span>
         <span>{isAvailable ? 'Available' : 'Booked'}</span>
       </div>
-      <button onClick={(e) => { e.stopPropagation(); navigate(`/rooms/${room.id}`) }}>
+      <button onClick={() => onAction?.(room)}>
         {isAvailable ? 'Book now' : 'View details'}
       </button>
     </article>

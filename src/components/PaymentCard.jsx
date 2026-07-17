@@ -9,7 +9,7 @@ function PaymentCard({ payment }) {
         <h3>{payment.description}</h3>
         <span>{payment.status}</span>
       </div>
-      <p>{payment.amount} RWF</p>
+      <p>{payment.amount} UGX</p>
       <p>{payment.date}</p>
     </article>
   )

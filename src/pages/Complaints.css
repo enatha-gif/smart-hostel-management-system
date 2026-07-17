@@ -1,77 +1,47 @@
 .complaints-page {
+  position: relative;
   padding: 2rem;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fce7f3 0%, #fce0e8 50%, #f5d5e9 100%);
+  overflow: hidden;
+}
+
+.complaints-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: 
+    url('data:image/svg+xml?utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><circle cx="80" cy="80" r="40" fill="none" stroke="rgba(251,146,60,0.1)" stroke-width="1"/><circle cx="80" cy="80" r="25" fill="none" stroke="rgba(251,146,60,0.08)" stroke-width="0.5"/></svg>'),
+    url('data:image/svg+xml?utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140"><path d="M10,70 Q70,20 130,70" fill="none" stroke="rgba(168,85,247,0.08)" stroke-width="1"/></svg>');
+  background-size: 160px 160px, 140px 140px;
+  background-position: 0 0, 70px 70px;
+  pointer-events: none;
+  z-index: 0;
+  animation: slideBackground 22s linear infinite;
 }
 
 .complaints-page h2 {
   margin-top: 0;
+  position: relative;
+  z-index: 1;
+  color: #0f172a;
 }
 
-.complaint-form {
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(79, 70, 229, 0.08);
-  border-radius: 20px;
-  padding: 1.5rem;
-  margin-bottom: 1.5rem;
-  display: grid;
-  gap: 1rem;
-  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.06);
+.complaints-page .form-row {
+  position: relative;
+  z-index: 1;
 }
 
-.complaint-form-row {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+.complaints-page .card-grid {
+  position: relative;
+  z-index: 1;
 }
 
-.complaint-form-row label {
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: #374151;
-}
-
-.complaint-form select,
-.complaint-form textarea {
-  padding: 0.75rem 1rem;
-  border-radius: 12px;
-  border: 1px solid #d1d5db;
-  background: #fff;
-  font: inherit;
-  transition: all 0.2s ease;
-}
-
-.complaint-form select:focus,
-.complaint-form textarea:focus {
-  outline: none;
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px var(--color-primary-light);
-}
-
-.complaint-form textarea {
-  min-height: 100px;
-  resize: vertical;
-}
-
-.complaint-submit {
-  justify-self: start;
-  padding: 0.75rem 1.25rem;
-  border: none;
-  border-radius: 999px;
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
-  color: white;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.complaint-submit:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
-  filter: brightness(1.1);
-}
-
-.complaints-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1rem;
-  margin-top: 1rem;
+@keyframes slideBackground {
+  0% {
+    background-position: 0 0, 70px 70px;
+  }
+  100% {
+    background-position: 160px 160px, 210px 210px;
+  }
 }

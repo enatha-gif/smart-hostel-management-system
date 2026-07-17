@@ -1,16 +1,11 @@
 .payment-card {
-  background: linear-gradient(135deg, #ffffff 0%, var(--color-primary-light) 100%);
-  border: 1px solid #e5e7eb;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 16px;
   padding: 1rem;
-  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.06);
-  transition: all 0.2s ease;
-}
-
-.payment-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 40px rgba(79, 70, 229, 0.1);
-  border-color: var(--color-primary-light);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), inset 0 0 12px rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
 }
 
 .payment-card-top {
@@ -20,7 +15,24 @@
   gap: 0.6rem;
 }
 
+.payment-card-top h3 {
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  margin: 0;
+}
+
+.payment-card-top span {
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  padding: 0.25rem 0.75rem;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
 .payment-card p {
   margin: 0.4rem 0 0;
-  color: #4b5563;
+  color: #e0e8f5;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }

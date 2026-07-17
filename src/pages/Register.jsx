@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { registerUser } from '../services/authService'
 import { useAuth } from '../context/AuthContext'
-import './Register.css'
+import '../styles/shared.css'
 
 function Register() {
   const [form, setForm] = useState({ name: '', email: '', password: '', role: 'student' })

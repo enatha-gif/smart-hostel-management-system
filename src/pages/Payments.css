@@ -1,14 +1,95 @@
 .payments-page {
+  position: relative;
   padding: 2rem;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e0fdf4 0%, #d4f5f0 50%, #e0f7fa 100%);
+  overflow: hidden;
+}
+
+.payments-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: 
+    url('data:image/svg+xml?utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150"><rect x="20" y="20" width="80" height="80" fill="none" stroke="rgba(16,185,129,0.1)" stroke-width="0.5" rx="10"/></svg>'),
+    url('data:image/svg+xml?utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><polygon points="60,20 100,100 20,100" fill="none" stroke="rgba(251,146,60,0.08)" stroke-width="1"/></svg>');
+  background-size: 150px 150px, 120px 120px;
+  background-position: 0 0, 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+  animation: slideBackground 25s linear infinite;
 }
 
 .payments-page h2 {
   margin-top: 0;
+  position: relative;
+  z-index: 1;
+  color: #0f172a;
 }
 
-.payments-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1rem;
-  margin-top: 1rem;
+.payments-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(16, 185, 129, 0.1), inset 0 0 12px rgba(255, 255, 255, 0.1);
+  position: relative;
+  z-index: 1;
+  transition: all 0.4s ease;
+}
+
+.payments-header:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(16, 185, 129, 0.2), 0 0 24px rgba(251, 146, 60, 0.12), inset 0 0 12px rgba(255, 255, 255, 0.15);
+  border-color: rgba(251, 146, 60, 0.3);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.12) 100%);
+}
+
+.payments-header p {
+  margin: 0.4rem 0 0;
+  color: #0f172a;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: color 0.3s ease;
+}
+
+.payments-header:hover p {
+  color: #f97316;
+}
+
+.payments-currency-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 2px solid rgba(6, 182, 212, 0.3);
+  box-shadow: 0 8px 24px rgba(6, 182, 212, 0.15);
+  transition: all 0.3s ease;
+}
+
+.payments-header:hover .payments-currency-img {
+  transform: scale(1.1) rotate(5deg);
+  border-color: rgba(251, 146, 60, 0.4);
+  box-shadow: 0 12px 32px rgba(251, 146, 60, 0.2);
+}
+
+@media (max-width: 600px) {
+  .payments-header {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@keyframes slideBackground {
+  0% {
+    background-position: 0 0, 60px 60px;
+  }
+  100% {
+    background-position: 150px 150px, 180px 180px;
+  }
 }

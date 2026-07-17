@@ -2,37 +2,195 @@
   padding: 2rem;
 }
 
-.student-dashboard-grid {
-  display: grid;
+.student-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  margin-top: 1rem;
+  margin-bottom: 2rem;
+  padding: 2rem;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
 }
 
-.student-dashboard-card {
+.student-hero h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #0f172a;
+}
+
+.student-hero p {
+  margin: 0.4rem 0 0;
+  color: #78716c;
+}
+
+.student-hero-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.student-action-btn {
+  padding: 0.7rem 1.2rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.student-action-btn--secondary {
   background: white;
-  border-radius: 16px;
-  padding: 1rem;
-  box-shadow: 0 14px 40px rgba(79, 70, 229, 0.08);
-  transition: all 0.2s ease;
-  border: 1px solid transparent;
+  color: #0f172a;
+  border: 1px solid #e5e7eb;
 }
 
-.student-dashboard-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 40px rgba(79, 70, 229, 0.12);
-  border-color: var(--color-primary-light);
+.student-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
 }
 
-.student-dashboard-hero {
-  background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-accent-light) 100%);
-  border-radius: 22px;
+.student-stat-card {
+  background: white;
+  border-radius: 20px;
   padding: 1.2rem;
-  margin-bottom: 1rem;
-  transition: all 0.2s ease;
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
 }
 
-.student-dashboard-hero:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 40px rgba(79, 70, 229, 0.1);
+.student-stat-icon {
+  font-size: 1.6rem;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: #f1f5f9;
+}
+
+.student-stat-label {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.student-stat-value {
+  margin: 0.2rem 0 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.student-stat-sub {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+
+.student-sections {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.student-section {
+  background: white;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+}
+
+.student-section h3 {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+}
+
+.student-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.student-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
+}
+
+.student-list-item strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.student-list-item p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.student-amount {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.student-badge {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.student-badge--pending { background: #fef3c7; color: #92400e; }
+.student-badge--paid { background: #dcfce7; color: #166534; }
+.student-badge--inprogress { background: #e0f2fe; color: #075985; }
+.student-badge--resolved { background: #dcfce7; color: #166534; }
+
+.student-announcements {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.student-announcement-card {
+  padding: 1rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+  border: 1px solid #e5e7eb;
+}
+
+.student-announcement-card h4 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.student-announcement-card p {
+  margin: 0 0 0.5rem;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.student-announcement-card small {
+  color: #94a3b8;
+  font-size: 0.82rem;
+}
+
+.student-empty {
+  color: #94a3b8;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+@media (max-width: 720px) {
+  .student-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

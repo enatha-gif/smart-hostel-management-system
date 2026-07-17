@@ -3,11 +3,13 @@ import { getRooms, createRoom, deleteRoom } from '../services/roomService'
 import { getPayments } from '../services/paymentService'
 import { getComplaints } from '../services/complaintService'
 import { getAnnouncements } from '../services/announcementService'
+import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import '../styles/shared.css'
 import './AdminDashboard.css'
 
 function AdminDashboard() {
-  const { isAdmin } = useAuth()
+  const { user } = useAuth()
   const [rooms, setRooms] = useState([])
   const [payments, setPayments] = useState([])
   const [complaints, setComplaints] = useState([])
@@ -39,66 +41,149 @@ function AdminDashboard() {
     loadData()
   }, [])
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    if (!isAdmin) return
-
-    const amenities = form.amenities
-      .split(',')
-      .map((a) => a.trim())
-      .filter(Boolean)
-
-    await createRoom({
-      number: form.number.trim(),
-      type: form.type,
-      capacity: Number(form.capacity),
-      occupied: Number(form.occupied),
-      price: Number(form.price),
-      floor: Number(form.floor),
-      amenities
-    })
-
-    setForm({
-      number: '',
-      type: 'Single',
-      capacity: 1,
-      occupied: 0,
-      price: '',
-      floor: 1,
-      amenities: ''
-    })
-
-    const data = await getRooms()
-    setRooms(data)
-  }
-
-  const handleDelete = async (id) => {
-    if (!isAdmin) return
-    await deleteRoom(id)
-    const data = await getRooms()
-    setRooms(data)
-  }
+  const totalRooms = rooms.length
+  const occupiedRooms = rooms.filter((r) => Number(r.occupied) >= Number(r.capacity)).length
+  const pendingPayments = payments.filter((p) => p.status === 'Pending').length
+  const pendingComplaints = complaints.filter((c) => c.status !== 'Resolved').length
 
   return (
     <div className="admin-dashboard">
-      <h2>Admin Dashboard</h2>
+      <div className="admin-hero">
+        <div>
+          <h1>Admin Dashboard</h1>
+          <p>Welcome back, {user?.name || 'Admin'}. Here's what's happening today.</p>
+        </div>
+        <div className="admin-hero-actions">
+          <Link to="/announcements" className="admin-action-btn">New Announcement</Link>
+          <Link to="/rooms" className="admin-action-btn admin-action-btn--secondary">Manage Rooms</Link>
+        </div>
+      </div>
 
-      <div className="admin-dashboard-grid">
-        <div className="admin-dashboard-card">
-          <h3>Rooms</h3>
-          <p>{rooms.length}</p>
+      <div className="admin-stats-grid">
+        <div className="admin-stat-card admin-stat-card--rooms">
+          <span className="admin-stat-icon">🛏️</span>
+          <div>
+            <p className="admin-stat-label">Total Rooms</p>
+            <p className="admin-stat-value">{totalRooms}</p>
+            <p className="admin-stat-sub">{occupiedRooms} fully occupied</p>
+          </div>
         </div>
-        <div className="admin-dashboard-card">
-          <h3>Payments</h3>
-          <p>{payments.length}</p>
+        <div className="admin-stat-card admin-stat-card--payments">
+          <span className="admin-stat-icon">💳</span>
+          <div>
+            <p className="admin-stat-label">Payments</p>
+            <p className="admin-stat-value">{payments.length}</p>
+            <p className="admin-stat-sub">{pendingPayments} pending</p>
+          </div>
         </div>
-        <div className="admin-dashboard-card">
-          <h3>Complaints</h3>
-          <p>{complaints.length}</p>
+        <div className="admin-stat-card admin-stat-card--complaints">
+          <span className="admin-stat-icon">🛠️</span>
+          <div>
+            <p className="admin-stat-label">Complaints</p>
+            <p className="admin-stat-value">{complaints.length}</p>
+            <p className="admin-stat-sub">{pendingComplaints} unresolved</p>
+          </div>
         </div>
-        <div className="admin-dashboard-card">
-          <h3>Announcements</h3>
-          <p>{announcements.length}</p>
+        <div className="admin-stat-card admin-stat-card--announcements">
+          <span className="admin-stat-icon">📣</span>
+          <div>
+            <p className="admin-stat-label">Announcements</p>
+            <p className="admin-stat-value">{announcements.length}</p>
+            <p className="admin-stat-sub">{announcements.filter((a) => a.date === new Date().toISOString().split('T')[0]).length} today</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="admin-sections">
+        <div className="admin-section">
+          <div className="admin-section-header">
+            <h3>Recent Complaints</h3>
+            <Link to="/complaints" className="admin-section-link">View all</Link>
+          </div>
+          <div className="admin-table-wrap">
+            <table className="admin-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Student</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                {complaints.slice(0, 5).map((c) => (
+                  <tr key={c.id}>
+                    <td>{c.title}</td>
+                    <td>{c.studentName}</td>
+                    <td><span className={`admin-badge admin-badge--${c.priority?.toLowerCase()}`}>{c.priority}</span></td>
+                    <td>{c.status}</td>
+                    <td>{c.date}</td>
+                  </tr>
+                ))}
+                {complaints.length === 0 && (
+                  <tr><td colSpan="5" className="admin-empty">No complaints yet</td></tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="admin-section">
+          <div className="admin-section-header">
+            <h3>Recent Payments</h3>
+            <Link to="/payments" className="admin-section-link">View all</Link>
+          </div>
+          <div className="admin-table-wrap">
+            <table className="admin-table">
+              <thead>
+                <tr>
+                  <th>Description</th>
+                  <th>Student</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                {payments.slice(0, 5).map((p) => (
+                  <tr key={p.id}>
+                    <td>{p.description}</td>
+                    <td>{p.studentName}</td>
+                    <td>{p.amount} UGX</td>
+                    <td><span className={`admin-badge admin-badge--${p.status?.toLowerCase()}`}>{p.status}</span></td>
+                    <td>{p.date}</td>
+                  </tr>
+                ))}
+                {payments.length === 0 && (
+                  <tr><td colSpan="5" className="admin-empty">No payments yet</td></tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="admin-section">
+          <div className="admin-section-header">
+            <h3>Room Occupancy</h3>
+            <Link to="/rooms" className="admin-section-link">Manage rooms</Link>
+          </div>
+          <div className="admin-occupancy-grid">
+            {rooms.slice(0, 6).map((room) => {
+              const isFull = Number(room.occupied) >= Number(room.capacity)
+              return (
+                <div key={room.id} className={`admin-room-card ${isFull ? 'admin-room-card--full' : ''}`}>
+                  <strong>Room {room.number}</strong>
+                  <span>{room.type}</span>
+                  <div className="admin-room-bar">
+                    <div className="admin-room-fill" style={{ width: `${(Number(room.occupied) / Number(room.capacity)) * 100}%` }} />
+                  </div>
+                  <small>{room.occupied}/{room.capacity} occupied</small>
+                </div>
+              )
+            })}
+            {rooms.length === 0 && <p className="admin-empty">No rooms configured</p>}
+          </div>
         </div>
       </div>
 

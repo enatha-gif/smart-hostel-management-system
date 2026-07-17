@@ -52,11 +52,5 @@
   color: white;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.room-card button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
-  filter: brightness(1.1);
+  margin-top: 0.75rem;
 }

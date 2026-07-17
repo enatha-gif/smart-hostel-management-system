@@ -3,7 +3,7 @@ import { useAuth } from '../context/AuthContext'
 import './Navbar.css'
 
 function Navbar() {
-  const { user, logout, isAdmin } = useAuth()
+  const { user, logout } = useAuth()
 
   return (
     <nav className="navbar">
@@ -17,12 +17,7 @@ function Navbar() {
       </div>
       <div className="navbar-actions">
         {user ? (
-          <>
-            <Link to={isAdmin ? '/admin-dashboard' : '/student-dashboard'} className="nav-btn">
-              Dashboard
-            </Link>
-            <button onClick={logout} className="nav-btn">Logout</button>
-          </>
+          <button onClick={logout} className="nav-btn">Logout</button>
         ) : (
           <>
             <Link to="/login" className="nav-btn">Login</Link>
