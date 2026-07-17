@@ -9,7 +9,7 @@ import '../styles/shared.css'
 import './AdminDashboard.css'
 
 function AdminDashboard() {
-  const { user } = useAuth()
+  const { user, isAdmin } = useAuth()
   const [rooms, setRooms] = useState([])
   const [payments, setPayments] = useState([])
   const [complaints, setComplaints] = useState([])
@@ -40,6 +40,46 @@ function AdminDashboard() {
     }
     loadData()
   }, [])
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    if (!isAdmin) return
+
+    const amenities = form.amenities
+      .split(',')
+      .map((a) => a.trim())
+      .filter(Boolean)
+
+    await createRoom({
+      number: form.number.trim(),
+      type: form.type,
+      capacity: Number(form.capacity),
+      occupied: Number(form.occupied),
+      price: Number(form.price),
+      floor: Number(form.floor),
+      amenities
+    })
+
+    setForm({
+      number: '',
+      type: 'Single',
+      capacity: 1,
+      occupied: 0,
+      price: '',
+      floor: 1,
+      amenities: ''
+    })
+
+    const data = await getRooms()
+    setRooms(data)
+  }
+
+  const handleDelete = async (id) => {
+    if (!isAdmin) return
+    await deleteRoom(id)
+    const data = await getRooms()
+    setRooms(data)
+  }
 
   const totalRooms = rooms.length
   const occupiedRooms = rooms.filter((r) => Number(r.occupied) >= Number(r.capacity)).length
